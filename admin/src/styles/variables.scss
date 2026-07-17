@@ -1,0 +1,50 @@
+// ====== 颜色 ======
+$color-primary: #1677ff;
+$color-success: #52c41a;
+$color-warning: #faad14;
+$color-error: #f5222d;
+$color-info: #13c2c2;
+
+$color-text:           #1f2937;
+$color-text-secondary: #6b7280;
+$color-text-disabled:  #9ca3af;
+$color-bg:             #f5f7fb;
+$color-bg-white:       #ffffff;
+$color-border:         #edf0f5;
+
+// ====== 字号 ======
+$font-size-sm: 12px;
+$font-size-base: 14px;
+$font-size-lg: 16px;
+$font-size-xl: 20px;
+
+// ====== 间距 ======
+$spacing-xs: 8px;
+$spacing-sm: 16px;
+$spacing-base: 24px;
+$spacing-lg: 32px;
+
+// ====== 圆角 ======
+$border-radius-base: 4px;
+$border-radius-lg: 8px;
+
+// ====== 布局尺寸 ======
+$sidebar-width: 220px;
+$sidebar-collapsed-width: 64px;
+$header-height: 56px;
+$content-padding: 24px;
+
+// ====== 响应式断点 ======
+$screen-xs: 480px;
+$screen-sm: 576px;
+$screen-md: 768px;
+$screen-lg: 992px;
+$screen-xl: 1200px;
+$screen-xxl: 1600px;
+
+@mixin respond-below($bp) {
+  @media (max-width: ($bp - 1px)) { @content; }
+}
+@mixin respond-above($bp) {
+  @media (min-width: $bp) { @content; }
+}

@@ -1,0 +1,68 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^u-(.*)": "uview-plus/components/u-$1/u-$1.vue",
+      "^up-(.*)": "uview-plus/components/u-$1/u-$1.vue"
+    }
+  },
+  "pages": [
+    { "path": "pages/home/index", "style": { "navigationBarTitleText": "星见小说", "enablePullDownRefresh": true } },
+    { "path": "pages/category/index", "style": { "navigationBarTitleText": "分类" } },
+    { "path": "pages/bookshelf/index", "style": { "navigationBarTitleText": "书架" } },
+    { "path": "pages/message/index", "style": { "navigationBarTitleText": "消息中心" } },
+    { "path": "pages/user/index", "style": { "navigationBarTitleText": "我的" } }
+  ],
+  "subPackages": [
+    {
+      "root": "subpkg_content",
+      "pages": [
+        { "path": "rank/index", "style": { "navigationBarTitleText": "排行榜" } },
+        { "path": "search/index", "style": { "navigationBarTitleText": "搜索" } },
+        { "path": "book/detail", "style": { "navigationBarTitleText": "书籍详情" } },
+        { "path": "book/comments", "style": { "navigationBarTitleText": "全部评论" } },
+        { "path": "reader/index", "style": { "navigationBarTitleText": "阅读", "navigationStyle": "custom" } },
+        { "path": "author/index", "style": { "navigationBarTitleText": "作者主页" } },
+        { "path": "booklist/index", "style": { "navigationBarTitleText": "书单推荐" } },
+        { "path": "hottag/index", "style": { "navigationBarTitleText": "热门标签" } },
+        { "path": "newbook/index", "style": { "navigationBarTitleText": "新书速递" } },
+        { "path": "filter/index", "style": { "navigationBarTitleText": "分类筛选" } }
+      ]
+    },
+    {
+      "root": "subpkg_user",
+      "pages": [
+        { "path": "login/index", "style": { "navigationBarTitleText": "登录" } },
+        { "path": "vip/index", "style": { "navigationBarTitleText": "会员中心" } },
+        { "path": "history/index", "style": { "navigationBarTitleText": "阅读记录" } },
+        { "path": "favorite/index", "style": { "navigationBarTitleText": "我的收藏" } },
+        { "path": "comment/index", "style": { "navigationBarTitleText": "我的评论" } },
+        { "path": "download/index", "style": { "navigationBarTitleText": "下载管理" } },
+        { "path": "settings/index", "style": { "navigationBarTitleText": "设置" } },
+        { "path": "help/index", "style": { "navigationBarTitleText": "帮助与反馈" } },
+        { "path": "profile/index", "style": { "navigationBarTitleText": "个人资料" } },
+        { "path": "payment/index", "style": { "navigationBarTitleText": "支付" } }
+      ]
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "星见小说",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#1890ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/home/index",      "text": "首页" },
+      { "pagePath": "pages/category/index",  "text": "分类" },
+      { "pagePath": "pages/bookshelf/index", "text": "书架" },
+      { "pagePath": "pages/message/index",   "text": "消息" },
+      { "pagePath": "pages/user/index",      "text": "我的" }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+@use './variables.scss' as *;
+
+.page-container {
+  padding: $content-padding;
+  @include respond-below($screen-md) { padding: 12px; }
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-base;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $color-text;
+  }
+}
+
+.page-card {
+  background: $color-bg-white;
+  border-radius: $border-radius-base;
+  padding: $spacing-base;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.05);
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-secondary { color: $color-text-secondary; }
+.text-error { color: $color-error; }
+.text-success { color: $color-success; }
+.text-warning { color: $color-warning; }
+
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-base; }
+
+.scroll-x { overflow-x: auto; }
+
+.ant-layout {
+  background: transparent;
+}
+
+.ant-table {
+  background: #fff;
+  border-radius: 12px;
+}
+
+.ant-card {
+  border-radius: 12px;
+}
+
+.ant-btn-primary {
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.18);
+}
+
+// admin-modal-form：后台新增/编辑弹窗统一表单样式，对齐轮播图弹窗的“标签：输入框”格式。
+.admin-modal-form {
+  --admin-modal-label-width: 88px;
+}
+
+.admin-modal-form > .ant-row,
+.admin-modal-form .ant-col > .ant-row {
+  display: block;
+}
+
+.admin-modal-form .ant-col {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  width: 100%;
+}
+
+.admin-modal-form .ant-form-item {
+  margin-bottom: 20px;
+}
+
+.admin-modal-form .ant-form-item-row {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.admin-modal-form .ant-form-item-label {
+  flex: 0 0 var(--admin-modal-label-width);
+  overflow: visible;
+  padding: 0 12px 0 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.admin-modal-form .ant-form-item-label > label {
+  height: 40px;
+  line-height: 40px;
+}
+
+.admin-modal-form .ant-form-item-label > label::after {
+  content: '：';
+  margin-inline-start: 2px;
+}
+
+.admin-modal-form .ant-form-item-control {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-modal-form .ant-select,
+.admin-modal-form .ant-input-number,
+.admin-modal-form .ant-picker,
+.admin-modal-form .ant-input-affix-wrapper {
+  width: 100%;
+}

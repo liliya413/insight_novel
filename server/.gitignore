@@ -1,0 +1,8 @@
+node_modules/
+dist/
+uploads/
+*.log
+
+# 环境配置文件需要提交，方便统一维护
+!.env
+!.env.*

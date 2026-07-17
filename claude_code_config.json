@@ -1,0 +1,234 @@
+{
+  "projectName": "storys_workshop",
+  "displayName": "星见小说",
+  "language": "zh-CN",
+  "platform": "wechat-miniprogram",
+
+  "frontend": {
+    "framework": "uniapp",
+    "uiLibrary": "uview",
+    "stateManagement": "pinia",
+    "stylePreprocessor": "scss",
+    "language": "typescript",
+    "buildTool": "vite",
+    "targetPlatform": "mp-weixin"
+  },
+
+  "backend": {
+    "runtime": "nodejs",
+    "runtimeVersion": "18+",
+    "framework": "express",
+    "language": "typescript",
+    "database": "mysql",
+    "databaseVersion": "8.0",
+    "orm": "mysql2/promise",
+    "auth": "jwt",
+    "port": 3000
+  },
+
+  "autoCommit": true,
+  "autoCommitLanguage": "zh-CN",
+  "autoCommitFormat": "[模块] 功能说明",
+  "confirmBeforeExecute": true,
+
+  "context": {
+    "include": [
+      "client/pages/",
+      "client/components/",
+      "client/store/",
+      "client/api/",
+      "client/utils/",
+      "client/styles/",
+      "client/pages.json",
+      "client/manifest.json",
+      "client/uni.scss",
+      "client/App.vue",
+      "client/main.ts",
+      "server/src/",
+      "server/package.json",
+      "server/tsconfig.json",
+      "sql/",
+      "docs/",
+      "CLAUDE.md"
+    ],
+    "exclude": [
+      "node_modules/",
+      "dist/",
+      "unpackage/",
+      "client/uni_modules/",
+      ".git/",
+      "*.log",
+      ".env",
+      ".env.production",
+      "server/.env"
+    ],
+    "alwaysRead": [
+      "CLAUDE.md",
+      "docs/REQUIREMENTS.md"
+    ]
+  },
+
+  "codingStandards": {
+    "frontend": [
+      "使用 Vue3 组合式 API (setup)",
+      "使用 TypeScript",
+      "样式使用 SCSS + rpx 单位",
+      "命名方式 BEM (Block__Element--Modifier)",
+      "颜色/字号/间距使用 SCSS 变量，禁止硬编码",
+      "优先使用 uView 组件",
+      "API 调用统一封装到 api/ 目录",
+      "状态管理使用 Pinia 组合式风格",
+      "页面不直接调用 uni.request",
+      "组件样式使用 scoped",
+      "单文件不超过 500 行",
+      "单方法不超过 60 行"
+    ],
+    "backend": [
+      "使用 TypeScript strict 模式",
+      "Controller 只做参数校验 + 调用 Model + 响应",
+      "SQL 必须参数化（? 占位符），禁止拼接",
+      "禁止 SELECT *，必须指定字段",
+      "禁止无 WHERE 的 UPDATE / DELETE",
+      "所有查询必须能命中索引",
+      "分页 pageSize 最大 50",
+      "密码使用 bcrypt 加密",
+      "JWT 密钥从 .env 读取",
+      "统一错误处理中间件",
+      "单文件不超过 400 行",
+      "单方法不超过 80 行"
+    ],
+    "mysql": [
+      "禁止 SELECT *",
+      "JOIN 字段必须有索引",
+      "金额字段统一 DECIMAL(10,2)",
+      "时间字段使用 DATETIME",
+      "字符集 utf8mb4",
+      "大批量操作分批 ≤1000 条",
+      "禁止全表扫描"
+    ],
+    "api": [
+      "响应统一 { code, message, data }",
+      "code=200 表示成功",
+      "时间统一 YYYY-MM-DD HH:mm:ss 字符串",
+      "分页响应 { list, pagination: { current, pageSize, total } }",
+      "认证使用 Bearer Token (JWT)",
+      "Content-Type: application/json"
+    ]
+  },
+
+  "security": {
+    "rules": [
+      "禁止 SQL 拼接，必须参数化查询",
+      "禁止 eval / exec",
+      "禁止把 secrets 写入代码/注释/日志/commit",
+      "禁止上传 .env",
+      "JWT 密钥统一从 .env 读取",
+      "密码使用 bcrypt 加密存储",
+      "敏感字段日志必须脱敏",
+      "接口必须校验权限（认证+角色）",
+      "用户输入必须校验和过滤（XSS/注入）"
+    ]
+  },
+
+  "git": {
+    "autoCommit": true,
+    "messageFormat": "[模块] 功能说明",
+    "messageLanguage": "zh-CN",
+    "preventForcePush": true,
+    "preventResetHard": true,
+    "blockedFiles": [
+      ".env",
+      ".env.production",
+      "server/.env",
+      "*.pem",
+      "*.key"
+    ]
+  },
+
+  "riskTiers": {
+    "green": {
+      "description": "可直接修改",
+      "examples": [
+        "新增页面/组件/API封装",
+        "新增 Controller/Model/Route",
+        "修复明确 Bug/Typo",
+        "样式调整",
+        "新增工具函数",
+        "文档变更"
+      ]
+    },
+    "yellow": {
+      "description": "修改前给出方案",
+      "examples": [
+        "现有页面逻辑重构",
+        "新增接口",
+        "修改现有 SQL 查询"
+      ]
+    },
+    "orange": {
+      "description": "必须方案确认后修改",
+      "examples": [
+        "认证中间件逻辑",
+        "数据库表结构变更",
+        "API 路由结构变更",
+        "Pinia store 核心状态",
+        "pages.json TabBar 配置"
+      ]
+    },
+    "red": {
+      "description": "禁止 AI 自动修改",
+      "examples": [
+        "server/.env 环境变量",
+        "manifest.json 中 AppID/域名",
+        "TRUNCATE / DROP / 无 WHERE 的 SQL",
+        "JWT 密钥生成逻辑",
+        "微信支付逻辑",
+        "密码加密方式变更",
+        "package.json 新增依赖（需确认）"
+      ]
+    }
+  },
+
+  "forbiddenOperations": [
+    "git push --force",
+    "git reset --hard",
+    "DROP DATABASE",
+    "DROP TABLE",
+    "TRUNCATE",
+    "DELETE FROM (无 WHERE)",
+    "UPDATE SET (无 WHERE)",
+    "rm -rf",
+    "eval(",
+    "exec("
+  ],
+
+  "verification": {
+    "frontend": "确认无语法错误，组件引用正确",
+    "backend": "npx tsc --noEmit",
+    "preCommit": [
+      "TypeScript 编译检查无错误",
+      "确认无 .env / 密钥泄露",
+      "确认无 SELECT *",
+      "确认无 console.log 残留（生产）",
+      "确认 SQL 使用参数化查询"
+    ]
+  },
+
+  "commands": {
+    "frontend": {
+      "install": "cd client && npm install",
+      "dev": "cd client && npx uni -p mp-weixin",
+      "build": "cd client && npx uni build -p mp-weixin"
+    },
+    "backend": {
+      "install": "cd server && npm install",
+      "dev": "cd server && npm run dev",
+      "build": "cd server && npm run build",
+      "start": "cd server && npm run start"
+    },
+    "database": {
+      "init": "mysql -u root -p novel_db < sql/init.sql",
+      "seed": "mysql -u root -p novel_db < sql/seed.sql"
+    }
+  }
+}

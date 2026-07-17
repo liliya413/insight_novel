@@ -1,0 +1,33 @@
+@import '../uni.scss';
+
+@mixin card {
+  background: $color-bg-white;
+  border-radius: $border-radius-base;
+  box-shadow: 0 8rpx 28rpx rgba(17, 24, 39, 0.04);
+}
+
+@mixin list-card {
+  background: $color-bg-white;
+  border-radius: $border-radius-base;
+  overflow: hidden;
+}
+
+@mixin ellipsis($line: 1) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: $line;
+  -webkit-box-orient: vertical;
+}
+
+@mixin flex($jc: flex-start, $ai: center, $dir: row) {
+  display: flex;
+  flex-direction: $dir;
+  justify-content: $jc;
+  align-items: $ai;
+}
+
+.text-secondary { color: $color-text-secondary; font-size: $font-size-sm; }
+.text-disabled { color: $color-text-disabled; font-size: $font-size-xs; }
+.text-primary { color: $color-primary; }
+.text-error { color: $color-error; }
